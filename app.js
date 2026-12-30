@@ -4,15 +4,17 @@
 const{v:V,l:L,n:N}=MIS9,K='misteria-archivos',R=new URL('./',self.location.href).href.split(/[?#]/)[0],id=n=>R+'_/'+L[n][0]+'/'+n,LISTO=R+'_/completo';
 const tipo=n=>({js:'text/javascript; charset=utf-8',html:'text/html; charset=utf-8',woff2:'font/woff2',png:'image/png',webmanifest:'application/manifest+json'})[n.split('.').pop()]||'application/octet-stream';
 const pausa=ms=>new Promise(r=>setTimeout(r,ms)),conRed=()=>navigator.onLine===false?Promise.race([pausa(20000),new Promise(r=>self.addEventListener('online',r,{once:true}))]):null;
-// pide un archivo; si se corta, se queda parado o llega de otra versión, lo vuelve a pedir
-async function red(n,av,veces){let e;
- for(let i=0;i<veces;i++){if(i){av?.(0,i);await pausa(Math.min(8000,400*2**i));await conRed();}
-  const ac=new AbortController();let t;const vivo=()=>{clearTimeout(t);t=setTimeout(()=>ac.abort(),15000);};vivo();
-  try{const r=await fetch(R+n+(i?'?'+L[n][0]+'.'+i:''),{signal:ac.signal,...(i?{cache:'reload'}:{})});if(!r.ok)throw Error(r.status);
-   const q=[];let b=0;if(r.body?.getReader){const l=r.body.getReader();for(;;){const{done,value}=await l.read();if(done)break;q.push(value);b+=value.length;vivo();av?.(b,i);}}else q.push(await r.arrayBuffer());
+// pide un archivo; si se corta, sigue desde donde iba. Solo se rinde después de varios intentos seguidos sin avanzar nada
+async function red(n,av,veces){let e,q=[],b=0,mal=0,i=0;const T=L[n][1];
+ while(mal<veces){if(i){av?.(b,i);await pausa(Math.min(8000,mal?400*2**mal:150));await conRed();}
+  const ac=new AbortController(),b0=b;let t;const vivo=()=>{clearTimeout(t);t=setTimeout(()=>ac.abort(),12000);};vivo();
+  try{const r=await fetch(R+n+(i?'?'+L[n][0]+'.'+i:''),{signal:ac.signal,...(i?{cache:'no-store'}:{}),...(b?{headers:{Range:`bytes=${b}-`}}:{})});if(!r.ok)throw Error(r.status);
+   if(b&&r.status!==206){q=[];b=0;}
+   if(r.body?.getReader){const l=r.body.getReader();for(;;){const{done,value}=await l.read();if(done)break;q.push(value);b+=value.length;vivo();av?.(b,i);}}else{const u=await r.arrayBuffer();q.push(u);b+=u.byteLength;}
+   if(b<T)throw Error('se cortó');
    const u=await new Blob(q).arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].map(v=>v.toString(16).padStart(2,'0')).join('').slice(0,16);
-   if(h===L[n][0])return u;throw Error('incompleto');}
-  catch(x){e=x;}finally{clearTimeout(t);}}
+   if(h===L[n][0])return u;q=[];b=0;throw Error('es de otra versión');}
+  catch(x){e=x;if(b>=T){q=[];b=0;}if(b>b0)mal=0;else mal++;}finally{clearTimeout(t);}i++;}
  throw Error('No llegó el archivo '+n+(e?.message?' ('+e.message+')':''));}
 const guarda=(c,n,u)=>c.put(id(n),new Response(u,{headers:{'Content-Type':tipo(n)}}));
 async function baja(n,av,veces=4){const c=await caches.open(K);if(!await c.match(id(n)))await guarda(c,n,await red(n,av,veces));}
