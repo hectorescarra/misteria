@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Prueba</title><pre id="o">midiendo</pre><script>
-(async()=>{const o=document.getElementById('o'),L=[],h=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(v=>v.toString(16).padStart(2,'0')).join('').slice(0,16);
-for(const n of['combat.js','menu.js','index.html','letra-500.woff2']){const a=await(await fetch(n+'?a='+Date.now(),{cache:'no-store'})).arrayBuffer(),c=Math.floor(a.byteLength*.4),r=await fetch(n+'?b='+Date.now(),{cache:'no-store',headers:{Range:`bytes=${c}-`}}),b=await r.arrayBuffer();L.push([n,a.byteLength,r.status,r.headers.get('content-range'),r.headers.get('content-encoding'),(await h(a))===(await h(await new Blob([a.slice(0,c),b]).arrayBuffer()))?'igual':'DISTINTO'].join(' | '));}
-const s=await fetch('sw.js',{cache:'no-store'});L.push('sw.js '+s.headers.get('cache-control')+' edad '+s.headers.get('age')+' '+s.headers.get('x-cache'));o.textContent=L.join('\n')+'\nfin';})().catch(e=>document.getElementById('o').textContent='error '+e+' fin');
-</script>
