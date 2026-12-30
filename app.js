@@ -26,15 +26,21 @@ function pinta(){const q=[];if(!H)return;
  else if(est==='baja'&&navigator.onLine!==false){const b=document.createElement('i');b.style.width=pct+'%';const d=document.createElement('div');d.className='brr';d.append(b);q.push(p(`Descargando para jugar sin internet: ${pct} %. No cierres el juego.`),d);}
  else if(est==='para'||est==='baja')q.push(p(`Descarga en pausa: ${pct} %. Sigue sola cuando haya internet.`));
  else if(est==='lleno')q.push(p('No hay espacio en el celular para jugar sin internet. Libera 100 MB y abre el juego otra vez.'));
- else if(est==='listo')q.push(p('Listo para jugar sin internet'));
+ else if(est==='listo'&&!rv)q.push(p(hecho||'Listo para jugar sin internet'));
  else if(!inst&&(promesa||ios||andr))q.push(H.bt('Instalar en este celular',instala));
+ if(inst&&sw&&!nueva&&est!=='baja'){const t={busca:'Buscando…',baja:'Descargando la versión nueva…',dia:'Ya tienes la última versión',red:'Sin internet. Intenta más tarde.',mal:'No se pudo descargar. Intenta otra vez.'}[rv];if(t)q.push(p(t));if(!rv||rv==='mal'||rv==='red'){const b=document.createElement('button');b.className='lk9';b.textContent='Buscar actualización';b.onclick=()=>busca(1);q.push(b);}}
  caja.replaceChildren(...q);}
+// revisa si hay versión nueva: sola al abrir, al volver a la aplicación y al salir al menú (una vez por minuto), o con el botón
+let rv='',rvN=0,hecho='';const di=t=>{rv=t;pinta();const n=++rvN;if(/^(dia|red|mal)$/.test(t))setTimeout(()=>{if(n===rvN)di('');},6000);};
+async function busca(man){if(!sw||nueva||/^(busca|baja)$/.test(rv)||!man&&Date.now()-vez<60000)return;vez=Date.now();if(man)di('busca');
+ try{const[r]=await Promise.all([registra().then(async r=>{const t=await(await fetch(R+'lista.js?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout?.(15000)})).text(),v=t.match(/"v":"([\w.-]+)"/)?.[1];if(!v)throw Error('lista');if(v!==V&&!r.waiting)r=await navigator.serviceWorker.register('sw.js?v='+v,{updateViaCache:'none'});return[r,v];}),pausa(man?600:0)]),[g,v]=r;if(g.waiting&&navigator.serviceWorker.controller){nueva=g.waiting;di('');}else if(v!==V)di('baja');else if(man)di('dia');}
+ catch{if(man)di(navigator.onLine===false?'red':'mal');}}
 async function instala(){if(promesa){const e=promesa;promesa=null;e.prompt();await e.userChoice.catch(()=>{});return pinta();}
  const hay=Object.keys(localStorage).some(k=>/^rpg-casillas-1-p\d$/.test(k)),u=document.createElement('ul');
  const en=/^en/i.test(navigator.language),B=(e,i)=>`<b>${en?i:e}</b>`;
  for(const t of ios?['<b>1.</b> Abre esta página en Safari.',`<b>2.</b> Toca ${B('Compartir','Share')}, el cuadro con una flecha hacia arriba. Si no lo ves, está dentro de los tres puntos.`,`<b>3.</b> Toca ${B('Ver más','View More')}, luego ${B('Agregar a Inicio','Add to Home Screen')} y al final ${B('Agregar','Add')}.`,'<b>4.</b> Abre Misteria desde su ícono y espera a que termine la descarga.']:['<b>1.</b> Abre esta página en Chrome.','<b>2.</b> Toca los tres puntos de arriba.','<b>3.</b> Toca <b>Agregar a pantalla principal</b> y luego <b>Instalar</b>.','<b>4.</b> Abre Misteria desde su ícono y espera a que termine la descarga.']){const l=document.createElement('li');l.innerHTML=t;u.append(l);}
  H.pon(true,H.ti('Instalar'),u,...(hay?[H.pa('Tu partida de aquí no se pasa sola. Antes, entra a Cargar partida, toca los tres puntos junto a tu personaje y copia su código de respaldo. En la aplicación, usa Recuperar con un código.','av')]:[]),H.volver());}
-function cambia(w){pedido=1;w.postMessage('ya');}
+function cambia(w){pedido=1;try{sessionStorage.setItem('mis-act','1');}catch{}w.postMessage('ya');setTimeout(()=>{if(pedido===1){pedido=2;location.reload();}},6000);}
 async function todo(){if(est==='baja'||est==='listo')return;est='baja';clearTimeout(espera);
  try{const c=await caches.open(K),ya=new Set((await c.keys()).map(q=>q.url)),T=Object.values(L).reduce((s,v)=>s+v[1],0),q=Object.keys(L).filter(n=>!ya.has(id(n)));let b=T-q.reduce((s,n)=>s+L[n][1],0);const de={},av=()=>{const p=Math.min(99,Math.floor((b+Object.values(de).reduce((s,v)=>s+v,0))/T*100));if(p!==pct||!caja.firstChild){pct=p;pinta();}};
   if(q.length){pct=-1;av();try{luz=await navigator.wakeLock?.request('screen');}catch{}await varios(q,async n=>{await baja(n,k=>{de[n]=k;av();},6);delete de[n];b+=L[n][1];av();});}
@@ -52,16 +58,17 @@ async function arranca(){const D=document.documentElement,car=document.getElemen
  varios(F,async n=>{try{const t=await trae(n,(b,i)=>{if(i)mal=1;de[n]=Math.min(b,L[n][1]);av();});de[n]=L[n][1];da[n][0](t);}catch(e){da[n][1](e);}},5);
  for(const s of P){corre(s.dataset.f?await p[s.dataset.f]:s.textContent);s.remove();}
  registra().catch(()=>{});if(inst&&sw)setTimeout(todo,900);}
-self.APP9={arranca,async zona(n){corre(await trae(n));},pie(h){H=h;pinta();return caja;}};
+self.APP9={arranca,async zona(n){corre(await trae(n));},pie(h){H=h;pinta();busca();return caja;}};
+try{if(sessionStorage.getItem('mis-act')){sessionStorage.removeItem('mis-act');hecho='Juego actualizado';setTimeout(()=>{hecho='';pinta();},12000);}}catch{}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();promesa=e;pinta();});addEventListener('appinstalled',()=>{promesa=null;caja.replaceChildren(p('Instalado. Ábrelo desde su ícono.'));});
 let reg=null,vez=Date.now();
-function registra(){if(!sw)return Promise.reject(Error('sin ayudante'));return reg??=(async()=>{const S=navigator.serviceWorker,r=await S.register('sw.js',{updateViaCache:'none'}),lista=w=>{if(!S.controller)return;nueva=w;pinta();},mira=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed')lista(w);});
+function registra(){if(!sw)return Promise.reject(Error('sin ayudante'));return reg??=(async()=>{const S=navigator.serviceWorker,r=S.controller&&await S.getRegistration()||await S.register('sw.js?v='+V,{updateViaCache:'none'}),lista=w=>{if(!S.controller)return;nueva=w;di('');},mira=w=>{if(!w)return;if(S.controller)di('baja');w.addEventListener('statechange',()=>{if(w.state==='installed')lista(w);else if(w.state==='redundant'&&rv==='baja')di('mal');});};
   // la versión nueva que se bajó la vez pasada entra al abrir, antes de empezar a jugar
   if(r.waiting&&S.controller){if(!document.getElementById('start').hidden){cambia(r.waiting);return r;}lista(r.waiting);}
   mira(r.installing);r.addEventListener('updatefound',()=>mira(r.installing));return r;})().catch(e=>{reg=null;throw e;});}
 if(sw){const S=navigator.serviceWorker;S.addEventListener('controllerchange',()=>{if(pedido===1){pedido=2;location.reload();}});
  // si ya hay algo guardado se revisa de una vez; la primera vez se espera a que el juego abra, para no quitarle señal
  if(S.controller)registra().catch(()=>{});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()-vez>36e5){vez=Date.now();reg?.then(r=>r.update()).catch(()=>{});}if(inst&&est==='para')todo();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;busca();if(inst&&est==='para')todo();});
  addEventListener('online',()=>{pinta();if(inst&&est==='para')todo();});addEventListener('offline',pinta);}
 }
