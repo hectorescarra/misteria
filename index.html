@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es" data-j="1a00478ac3"><head><meta charset="utf-8">
 <title>Misteria RPG</title>
 <meta name="description" content="Juego de rol medieval de un jugador. Explora Valdruin, sus alcantarillas y la isla de Verda. Funciona sin internet.">
 <link rel="manifest" href="app.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="ico/icono-32.png"><link rel="apple-touch-icon" href="ico/icono-180.png">
@@ -132,13 +132,11 @@ html{-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 <div id="start"><canvas id="esc" aria-hidden="true"></canvas><div id="mcol"><img id="tit" alt="Misteria RPG"><div id="mpie"><p id="car" role="status">Cargando…</p></div></div></div>
 <script>
 // si algo falla al cargar, se dice en pantalla en lugar de quedarse en blanco
-addEventListener('error',e=>{const p=document.getElementById('car');if(!p||p.hidden||p.dataset.e||e.target.nodeType&&e.target.tagName!=='SCRIPT'||e.target===window&&!e.message)return;p.dataset.e=1;const q=e.target&&e.target.src?'No llegó el archivo '+e.target.src.split('/').pop().split('?')[0]:e.message;p.textContent='No pudo cargar. '+q+'. ';const b=document.createElement('button');b.className='bev';b.textContent='Reintentar';b.onclick=()=>location.reload();p.append(document.createElement('br'),b);},true);
+addEventListener('error',e=>{if(e.target.tagName==='SCRIPT')return;const p=document.getElementById('car');if(!p||p.hidden||p.dataset.e||e.target.nodeType&&e.target.tagName!=='SCRIPT'||e.target===window&&!e.message)return;p.dataset.e=1;const q=e.target&&e.target.src?'No llegó el archivo '+e.target.src.split('/').pop().split('?')[0]:e.message;p.textContent='No pudo cargar. '+q+'. ';const b=document.createElement('button');b.className='bev';b.textContent='Reintentar';b.onclick=()=>location.reload();p.append(document.createElement('br'),b);},true);
 addEventListener('unhandledrejection',e=>dispatchEvent(new ErrorEvent('error',{message:String(e.reason&&e.reason.message||e.reason||'imagen dañada')})));
 </script>
-<script src="lista.js"></script>
-<script src="app.js"></script>
-<script src="menu.js"></script>
-<script>
+<script type="text/plain" data-f="menu.js"></script>
+<script type="text/plain">
 // --- escena del menú: capas de menu.js con vida. El lienzo va a un pixel por pixel del dibujo y se agranda parejo
 const Escena=(()=>{let on=0,ok=0,im={},k=2,lw=0,lh=0,cx=0,cy=0,g=null,ult=0,t0=0,nieve=[];const D=ESC_M.d,Q=i=>document.getElementById(i),c=Q('esc'),fijo=matchMedia('(prefers-reduced-motion:reduce)').matches,az=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);};
  function mide(){const d=devicePixelRatio||1,W=innerWidth*d,H=innerHeight*d;k=Math.max(1,Math.ceil(Math.max(W/960,H/900)-.001));lw=Math.min(960,Math.ceil(W/k));lh=Math.min(900,Math.ceil(H/k));c.width=lw;c.height=lh;c.style.width=lw*k/d+'px';c.style.height=lh*k/d+'px';g=c.getContext('2d');g.imageSmoothingEnabled=false;cx=Math.max(0,Math.min(960-lw,Math.round(480-lw/2)));cy=Math.round(Math.max(0,Math.min(900-lh,lh<450?150+(450-lh)*.4:Math.max(16,150-(lh-450)*.54))));Q('tit').style.width=317*k/d+'px';nieve=[...Array(Math.round(lw*lh/5200))].map((_,i)=>[az(i,1)*lw,az(i,2)*lh,.5+az(i,3),az(i,4)*6.3]);}
@@ -168,22 +166,22 @@ const Escena=(()=>{let on=0,ok=0,im={},k=2,lw=0,lh=0,cx=0,cy=0,g=null,ult=0,t0=0
  return{async abre(){if(on)return;on=1;await Promise.all(Object.entries(ESC_M.im).map(([n,u])=>new Promise(r=>{const i=n==='titulo'?Q('tit'):new Image();i.onload=i.onerror=()=>r(n!=='titulo'&&(im[n]=i));i.src=u;})));if(!on)return;ok=1;mide();t0=performance.now();if(fijo)pinta(4);else requestAnimationFrame(paso);},cierra(){on=ok=0;im={};if(c)c.width=c.height=1;},pinta:t=>pinta(t),mide};})();
 Escena.abre();
 </script>
-<script src="assets.js"></script>
-<script src="t_sup.js"></script>
-<script src="items.js"></script>
-<script src="mapas.js"></script>
-<script src="combat.js"></script>
-<script src="mundo.js"></script>
-<script src="voces.js"></script>
-<script src="trabajos.js"></script>
-<script src="respuestas.js"></script>
-<script src="zonas.js"></script>
-<script src="cueva.js"></script>
-<script src="torre.js"></script>
-<script src="minas.js"></script>
-<script src="verda_g.js"></script>
-<script src="foso_g.js"></script>
-<script>{
+<script type="text/plain" data-f="assets.js"></script>
+<script type="text/plain" data-f="t_sup.js"></script>
+<script type="text/plain" data-f="items.js"></script>
+<script type="text/plain" data-f="mapas.js"></script>
+<script type="text/plain" data-f="combat.js"></script>
+<script type="text/plain" data-f="mundo.js"></script>
+<script type="text/plain" data-f="voces.js"></script>
+<script type="text/plain" data-f="trabajos.js"></script>
+<script type="text/plain" data-f="respuestas.js"></script>
+<script type="text/plain" data-f="zonas.js"></script>
+<script type="text/plain" data-f="cueva.js"></script>
+<script type="text/plain" data-f="torre.js"></script>
+<script type="text/plain" data-f="minas.js"></script>
+<script type="text/plain" data-f="verda_g.js"></script>
+<script type="text/plain" data-f="foso_g.js"></script>
+<script type="text/plain">{
 const $=i=>document.getElementById(i),T=32,D=[[0,1],[1,0],[0,-1],[-1,0]];
 const ORDER=['guerrero','mago','tendero','guardia','sacerdotisa','aldeana','campesino','noble','rey','escolta','maestro','consejera','sastre','hargrim','pescador','marinera','boticaria','herrera','forjador','posadera','minero','recluta','aprendiza','sepulturero','orcoviejo','bulto'];
 const HOUSES=[{x:1,y:12,w:5,h:3,r:[0,250,200,240]},{x:7,y:17,w:4,h:3,r:[200,440,190,232]},{x:18,y:12,w:5,h:3,r:[500,250,300,240]},{x:17,y:17,w:5,h:3,r:[500,490,300,182]}];
@@ -824,7 +822,7 @@ function gear(k,s){const has=s&&Array.isArray(s.bag)&&s.eq;const src=has?s.bag:K
 function begin(k,s){P9??='1';FO.on=0;if(s?.m==='fo')s={...s,m:'v',x:-56,y:27};if(!s)Object.assign(me,{x:4,y:7,fx:4,fy:7,p:1,d:2});const c0=s?.cu;const m0=s?.m;if(m0&&MAPS[m0]&&!MAPS[m0].occ){$('car').hidden=false;$('car').textContent='Abriendo tu partida…';return carga(m0,s.x,s.y).then(()=>begin(k,s),()=>begin(k,{...s,m:'sup',x:4,y:7}));}me.k=k;gear(k,s);ajusta();if(conArco()&&!me.eq.escudo)recarga();ponCuerpo(c0&&MAPS[c0.m]?c0:null);cargaVida(s);M=MAPS[s?.m]||MAPS.sup;if(!s||!free(s.x,s.y))M=MAPS.sup;for(const L of ALC){const v=s?.vis?.[L.id];if(v?.length===L.w*L.h)MAPS[L.id].vis=Uint8Array.from(v,Number);}if(s&&free(s.x,s.y)){Object.assign(me,{x:s.x,y:s.y,fx:s.x,fy:s.y,d:s.d|0});hour=+s.hour||8;const n=!M.dark&&folk().find(a=>a.x===me.x&&a.y===me.y);if(n){n.x=n.fx=n.hx;n.y=n.fy=n.hy;}}run=true;if(P9==='prueba'&&PRU9?.nom())PRU9.luces();$('car').hidden=true;MENU.entra();document.activeElement?.blur();log('s',s?'Sigues donde te quedaste.':'Despiertas en un templo. Huele a cera y a mar.');if(!s)hola=.9;A.world();entra();panel();pistas();save();}
 const im=s=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>x(Error('Una imagen no se pudo leer'));i.src=s;});
 const rd=(i,w,h)=>{const c=cv(w,h),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return x;},suelta=x=>{x.canvas.width=x.canvas.height=1;};
-const guion=u=>new Promise((r,x)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=()=>x(Error('No llegó '+u));document.body.append(e);});
+const guion=u=>APP9.zona(u);
 // cada mapa se lee al entrar; al salir se suelta su imagen para no llenar la memoria del teléfono
 // un bloque: dibujo y oclusión. Los lejanos se sueltan
 const enV=(x,y)=>[Math.floor((x-VE.X)/VE.S),Math.floor((y-VE.Y)/VE.S)];
@@ -864,4 +862,7 @@ async function boot(hot){for(const k of['it','fg',...Object.keys(SHEET),'B','oB'
  size();ready=true;requestAnimationFrame(loop);
 }
 const h=window.claude?.hot;h?.ready?h.ready(boot):boot(h?.data);
-}</script></body></html>
+}</script><script>
+(async()=>{const uno=async u=>{for(let i=0;;i++)try{return await new Promise((r,x)=>{const e=document.createElement('script');e.src=u+(i?'?'+Date.now():'');e.onload=r;e.onerror=v=>{v.stopPropagation();e.remove();x();};document.body.append(e);});}catch{if(i>8)throw Error('Revisa tu conexión a internet');await new Promise(r=>setTimeout(r,Math.min(8000,500*2**i)));}};
+await uno('lista.js');await uno('app.js');await APP9.arranca();})();
+</script></body></html>
