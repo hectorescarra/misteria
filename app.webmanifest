@@ -1,0 +1,34 @@
+{
+ "id": "/misteria/",
+ "name": "Misteria RPG",
+ "short_name": "Misteria",
+ "description": "Juego de rol medieval de un jugador. Explora Valdruin, sus alcantarillas y la isla de Verda. Funciona sin internet.",
+ "lang": "es-MX",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#070916",
+ "theme_color": "#000000",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "ico/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ico/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ico/icono-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
