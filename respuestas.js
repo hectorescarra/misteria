@@ -20,7 +20,7 @@ Brannoc:{inviernos:'¿Qué pasó hace dos inviernos?',portón:'¿Cómo se abre e
 Torvek:{encierro:'¿Cómo llevas el encierro?',luz:'Cuéntame de la luz.',madre:'¿Cómo está tu madre?',wendel:'¿Y si lo vi?','está escondido':'Está escondido.','no lo viste':'No lo vi.',sigues:'Yo la sigo.','vive otro':'¿De quién era la luz?'},
 Wendel:{'qué hago':'¿Qué haces aquí?',trato:'¿Qué trato?',aceptas:'Acepto.','ni hablar':'Ni hablar.',ratas:'¿No te atacan las ratas?',averiguar:'¿Quién habrá sido?',algo:'Sí, me debes algo.'},
 Hobrand:{caballos:'¿Cómo son tus caballos?',ratas:'¿Qué hicieron las ratas?',tapa:'¿Qué hay allá abajo?',quedas:'Sí, me quedo.',corral:'¿Cuál es el corral?',corrían:'¿Por qué corrían así?'},
-Wynora:{gallinas:'¿Cómo están tus gallinas?',negra:'¿Qué hace la negra?',rasca:'¿Qué es lo que rasca?'},
+Wynora:{abuelo:'¿Qué le pasó a tu abuelo?',matarías:'Sí, las veces que haga falta.',cicatriz:'¿Qué cicatriz?',vuelve:'¿Y si vuelve qué hacemos?',gallinas:'¿Cómo están tus gallinas?',negra:'¿Qué hace la negra?',rasca:'¿Qué es lo que rasca?'},
 Brielda:{maizal:'¿Qué tiene el maizal?',molino:'¿Qué pasa en el molino?',tibia:'¿Plata tibia?',buscarlo:'Yo lo busco.',grande:'¿Qué tan grande es?',jabalíes:'¿Cómo los esquivo?'},
 Eskil:{tapa:'¿Qué tiene la tapa?',pisos:'¿Qué hay en cada piso?',norte:'¿Hacia dónde, exactamente?'},
 Rurik:{oficio:'Todavía no tengo.',igual:'¿Quién era?',puente:'¿Por qué no se cruza?',plaga:'Yo acabo con las ratas.',manda:'¿Quién las manda?',skarra:'Yo voy por Skarra.',bosque:'¿Qué hay en el bosque?',escalinata:'¿Cómo es la escalinata?',encerrados:'¿Siguen encerrados?','enseñas la corona':'Aquí está la corona.',corona:'¿Dónde está la corona?'},
