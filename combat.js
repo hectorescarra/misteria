@@ -284,7 +284,7 @@ function tick(dt){if(!on)return;st.t+=over?0:dt;const eraOso=me.oso>0;if(wm)G.mu
  for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z=Math.max(0,p.z+p.vz*dt);p.vz-=(p.g===undefined?190:p.g)*dt;}parts=parts.filter(p=>p.t<p.l);
  for(const f of fx)f.t+=dt;fx=fx.filter(f=>f.t<f.l);for(const f of floats)f.t+=dt;floats=floats.filter(f=>f.t<.95);
  if(over){if(over.t>0&&(over.t-=dt)<=0)result();}
- else if(!me.dead){const q=wm?G.peligro()?.4:3:1;if(!wm||G.pueblo())me.mp=Math.min(me.mmax,me.mp+dt*CLASES[cls].rm*q);me.sp=Math.min(me.smax,me.sp+dt*CLASES[cls].rs*(wm?Math.max(.8,q):1));if(wm)me.hp=Math.min(me.max,me.hp+dt*me.max*(!G.peligro()?.02:!mobs.some(m=>m.agg>0&&!m.dead&&!m.ally)?(CLASES[cls].rh||.006):.0025));
+ else if(!me.dead){const q=wm?G.peligro()?.4:3:1;const pu=wm&&G.pueblo();if(!wm)me.mp=Math.min(me.mmax,me.mp+dt*CLASES[cls].rm*q);else if(pu)me.mp=Math.min(me.mmax,me.mp+dt*me.mmax*.07);me.sp=Math.min(me.smax,me.sp+dt*CLASES[cls].rs*(wm?Math.max(.8,q):1));if(wm)me.hp=Math.min(me.max,me.hp+dt*me.max*(pu?.07:!G.peligro()?.02:!mobs.some(m=>m.agg>0&&!m.dead&&!m.ally)?(CLASES[cls].rh||.006):.0025));
   lying=lying.filter(l=>{if(l.x===me.x&&l.y===me.y&&me.p>.5){me.ammo++;log('s','Recoges una lanza.');return false;}return true;});
   // atacar solo y seguir al objetivo
   idle=G.moving()?0:idle+dt;if(!alive(target)||wm&&cheb(me,target)>11)target=null;const w=W();
