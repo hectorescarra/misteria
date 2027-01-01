@@ -81,7 +81,7 @@ const{T,D,me,free,pass,log}=G,cheb=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.
 const LOBO=l=>({hp:60+20*l,def:8+l,x:1+.04*(l-1),t:14+l});
 let on=false,cls='guerrero',wp='espadon',mode='escarabajo',mobs=[],shots=[],tele=[],fx=[],parts=[],floats=[],later=[],lying=[],zones=[],target=null,chase=false,meta=null,lejos=0,idle=0,cds={},pots={},lvl=8,shop=true,shop2=false,trampas=[],wm=false,over=null,t0=0,st={},queue=[],ui=0;
 const PUNO={look:'',r:1,cd:1.1},GARRA={look:'',r:1,cd:1.1},mej=k=>lvl>=MEJ[k][0],NADA={enc:0,mark:0,bark:0,haste:0,contra:0,furia:0,dob:0,raf:0,somb:0,barr:0,barrT:0,sem:0,oso:0,hot:null,libre:0},W=()=>me.oso>0?GARRA:ARMAS[wp]||PUNO,enAlc=(a,b,mas=0)=>cheb(a,b)<=W().r+mas&&(W().r<2||!G.enV||G.enV(a,b)),alive=m=>m&&!m.dead,foes=()=>mobs.filter(m=>!m.ally&&!m.dead),friends=()=>[me,...mobs.filter(m=>m.ally&&!m.dead)];
-const los=(a,b)=>{const free=G.ve;let x=a.x,y=a.y;const n=Math.max(Math.abs(b.x-x),Math.abs(b.y-y));for(let i=1;i<n;i++)if(!free(Math.round(a.x+(b.x-a.x)*i/n),Math.round(a.y+(b.y-a.y)*i/n)))return false;return true;};
+const tras9=(a,b)=>!!G.casa&&G.casa(a.x,a.y)!==G.casa(b.x,b.y)&&!G.pasa(a,b),los=(a,b)=>{if(tras9(a,b))return false;const free=G.ve;let x=a.x,y=a.y;const n=Math.max(Math.abs(b.x-x),Math.abs(b.y-y));for(let i=1;i<n;i++)if(!free(Math.round(a.x+(b.x-a.x)*i/n),Math.round(a.y+(b.y-a.y)*i/n)))return false;return true;};
 const px=(x,y)=>[x*T+16,y*T+18],mid=a=>{const[x,y]=G.pos(a);return[x,y-(a.h?a.h*.45:14)];};
 const face=(a,b)=>{const x=b.x-a.x,y=b.y-a.y;if(x||y)a.d=Math.abs(x)>=Math.abs(y)?(x>0?1:3):(y>0?0:2);};
 const after=(t,f)=>later.push({t,f});
@@ -211,7 +211,7 @@ const go=(a,ok)=>{if(a.root>0)return;const d=route(a,ok);if(d>=0)G.step(a,d);els
 const hitTiles=(tiles,dmg,o={})=>friends().forEach(f=>{if(tiles.some(q=>q[0]===f.x&&q[1]===f.y)){hurt(f,dmg,o);if(o.after)o.after(f);}});
 // el espejo atrae a todos; el guardián, a los que tiene cerca
 const iman=(m,a,l)=>{const d=cheb(m,a);return d-(a.copia&&d<=9?50:a.arbol?3:a.ally?l:0);},presa=(m,l=0)=>friends().filter(f=>!f.dead&&!(f===me&&me.somb>0)).sort((a,b)=>iman(m,a,l)-iman(m,b,l))[0];
-function ai(m){const F=presa(m,.5);if(!F)return;const dist=cheb(m,F),see=los(m,F);
+function ai(m){const F=presa(m,.5);if(!F)return;const dist=tras9(m,F)?99:cheb(m,F),see=los(m,F);
  if(m.k==='escarabajo'){const dx=F.x-m.x,dy=F.y-m.y;
   if(m.sk<=0&&!m.root&&(dx===0||dy===0)&&dist>=2&&dist<=8&&see){face(m,F);const L=[];let x=m.x,y=m.y;while(pass(x,y,m.d)&&L.length<10){x+=D[m.d][0];y+=D[m.d][1];L.push([x,y]);}m.sk=4.5;return warn(m,L,.6,()=>{let e=[m.x,m.y],hit=null;for(const q of L){const v=friends().find(f=>!f.dead&&f.x===q[0]&&f.y===q[1]);if(v){hit=v;break;}if(G.occ(q[0],q[1],m))break;e=q;}const far=Math.hypot(e[0]-m.x,e[1]-m.y);dash(m,e[0],e[1],.08+far*.055);m.at=0;after(.08+far*.055,()=>{if(m.dead)return;const p=G.pos(m);burst(p[0],p[1],SAND,20,90,50);if(hit){if(cheb(m,hit)<=1)hurt(hit,54,{de:m});}else if(e===L[L.length-1]){stun(m,2);say(m,'Aturdido','#ffe27a');}});});}
   if(dist<=1){face(m,F);if(m.cd<=0){m.cd=1.3;m.at=0;after(.14,()=>{if(!m.dead&&cheb(m,F)<=1)hurt(F,34,{de:m});});}return;}
@@ -242,7 +242,7 @@ cura(m){const a=foes().filter(q=>q.hp<q.max*.7&&cheb(q,m)<=7).sort((a,b)=>a.hp/a
 parpadeo(m,F,dist){let b=null,s=-9;for(let i=0;i<30;i++){const x=F.x+(Math.random()*11|0)-5,y=F.y+(Math.random()*11|0)-5,q=Math.max(Math.abs(x-F.x),Math.abs(y-F.y));if(q<2||!free(x,y)||G.occ(x,y,m))continue;const v=(los({x,y},F)?3:0)-Math.abs(q-4)+Math.random();if(v>s){s=v;b=[x,y];}}if(!b)return;const o=mid(m);burst(o[0],o[1],BLUE,18,60,50);Object.assign(m,{x:b[0],y:b[1],fx:b[0],fy:b[1],p:1,du:null,cd:Math.min(m.cd,.5)});const p=mid(m);burst(p[0],p[1],BLUE,18,60,50);return 1;},
 bajo(m,F,dist){if(dist>8||m.root>0)return;const X=F.x,Y=F.y,L=[[X,Y],[X+1,Y],[X-1,Y],[X,Y+1],[X,Y-1]].filter(q=>free(...q));m.inv=.95;const o=G.pos(m);burst(o[0],o[1],SAND,18,60,50);warn(m,L,.95,()=>{const[x,y]=G.occ(X,Y,m)?FREEAT(X,Y,1):[X,Y];Object.assign(m,{x,y,fx:x,fy:y,p:1,du:null,at:.12});ring(m,'#a88448');hitTiles(L,FOES[m.k].dmg*1.5,{de:m});},1);return 1;},
 invoca(m){if(foes().filter(q=>cheb(q,m)<8).length>3)return;m.at=0;for(let i=0;i<2;i++)spawn(FOES[m.k].trae,m.x+(i?1:-1),m.y+1,.7);say(m,'¡A mí!','#ffe27a');return 1;}};
-function aiX(m){const f=FOES[m.k],F=presa(m);if(!F)return;const dist=cheb(m,F),see=los(m,F),far=(x,y)=>Math.max(Math.abs(x-F.x),Math.abs(y-F.y));
+function aiX(m){const f=FOES[m.k],F=presa(m);if(!F)return;const dist=tras9(m,F)?99:cheb(m,F),see=los(m,F),far=(x,y)=>Math.max(Math.abs(x-F.x),Math.abs(y-F.y));
  if(f.furia&&!m.rabia&&m.hp<m.max*.4){m.rabia=1;m.spd*=.7;say(m,'¡GRRR!','#ff7a5a');}
  if(m.flee>0)return go(m,(x,y)=>far(x,y)>=5);
  if(m.sk<=0)for(const a of[...f.ab||[]].sort(()=>Math.random()-.5))if(TR[a](m,F,dist,see)){m.sk=(f.sk||4)*rnd(.85,1.2);return;}
@@ -284,7 +284,7 @@ function tick(dt){if(!on)return;st.t+=over?0:dt;const eraOso=me.oso>0;if(wm)G.mu
  for(const p of parts){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z=Math.max(0,p.z+p.vz*dt);p.vz-=(p.g===undefined?190:p.g)*dt;}parts=parts.filter(p=>p.t<p.l);
  for(const f of fx)f.t+=dt;fx=fx.filter(f=>f.t<f.l);for(const f of floats)f.t+=dt;floats=floats.filter(f=>f.t<.95);
  if(over){if(over.t>0&&(over.t-=dt)<=0)result();}
- else if(!me.dead){const q=wm?G.peligro()?.4:3:1;const pu=wm&&G.pueblo();if(!wm)me.mp=Math.min(me.mmax,me.mp+dt*CLASES[cls].rm*q);else if(pu)me.mp=Math.min(me.mmax,me.mp+dt*me.mmax*.07);me.sp=Math.min(me.smax,me.sp+dt*CLASES[cls].rs*(wm?Math.max(.8,q):1));if(wm)me.hp=Math.min(me.max,me.hp+dt*me.max*(pu?.07:!G.peligro()?.02:!mobs.some(m=>m.agg>0&&!m.dead&&!m.ally)?(CLASES[cls].rh||.006):.0025));
+ else if(!me.dead){const q=wm?G.peligro()?.4:3:1;const pu=wm&&G.pueblo();if(!wm)me.mp=Math.min(me.mmax,me.mp+dt*CLASES[cls].rm*q);else if(pu)me.mp=Math.min(me.mmax,me.mp+dt*me.mmax*.02);me.sp=Math.min(me.smax,me.sp+dt*CLASES[cls].rs*(wm?Math.max(.8,q):1));if(wm)me.hp=Math.min(me.max,me.hp+dt*me.max*(!G.peligro()?.02:!mobs.some(m=>m.agg>0&&!m.dead&&!m.ally)?(CLASES[cls].rh||.006):.0025));
   lying=lying.filter(l=>{if(l.x===me.x&&l.y===me.y&&me.p>.5){me.ammo++;log('s','Recoges una lanza.');return false;}return true;});
   // atacar solo y seguir al objetivo
   idle=G.moving()?0:idle+dt;if(!alive(target)||wm&&cheb(me,target)>11)target=null;const w=W();
