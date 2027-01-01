@@ -4,7 +4,7 @@
 const CUEVAS=(A=>{
 const R0=(S,cx,cy,rx,ry,c='.')=>{for(let y=Math.ceil(cy-ry);y<=cy+ry;y++)for(let x=Math.ceil(cx-rx);x<=cx+rx;x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<=1.08)S(c,x,y);};
 const FUE=['255,176,96','190,70,20'],HON=['96,236,240','40,130,150'],DIA=['226,240,214','120,150,110'],LAVA=['255,120,40','170,40,10'],AZU=['150,196,255','50,80,150'];
-const cueva=(id,ti,w,h,OBJ,f,o)=>{const L=A.nivel(id,'Cueva de Trolls, piso '+id[1],w,h,(R,P,S)=>{f(P,S,(...a)=>R0(S,...a),R);for(const[x,y]of OBJ)S('#',x,y);o.tras?.(S);},{dh:4,dl:6.2,luz:[150,138,132],pe:.4,vuelve:200,...o,obj:OBJ,ti});
+const cueva=(id,ti,w,h,OBJ,f,o)=>{const L=A.nivel(id,'Cueva de Trolls, piso '+id[1],w,h,(R,P,S)=>{f(P,S,(...a)=>R0(S,...a),R);for(const[x,y]of OBJ)S('#',x,y);o.tras?.(S);},{an:+(id!=='t5'),dh:4,dl:6.2,luz:[150,138,132],pe:.4,vuelve:200,...o,obj:OBJ,ti});
  L.obj=OBJ;L.ve=1;L.piso=+id[1];L.arte=o.arte;L.mar=o.mar||1;L.ola=o.ola;L.focos=o.focos||[];
  L.focos.push(...OBJ.filter(q=>q[2]==='hoguera'||q[2]==='brasero').map(([x,y,k])=>[x+.5,y+.2,k==='hoguera'?150:96]));L.fuego=OBJ.filter(q=>q[2]==='hoguera'||q[2]==='brasero').map(([x,y,k])=>[x+.5,y+(k==='hoguera'?.6:-.1),k==='hoguera'?6:16]);
  L.focos.push(...(o.arte.hongo||[]).map(([x,y,r])=>[x-.5,y,r*24,HON]));
@@ -95,7 +95,7 @@ ALC.push(...CUEVAS);for(const L of CUEVAS)AGUA[L.id]=[];window.MAPA_T=(id,w)=>AG
 // criaturas nuevas: filas 25 a 27 de la hoja b3 y fila 4 de bj
 const G0=FOES.grumbo;Object.assign(G0,{def:14,dmg:34,z:'Cueva de Trolls'}); // medido con tgrum.py: con 24 de defensa el guerrero y el arquero casi no le ganaban
 Object.assign(FOES,{
-trolecillo:{n:'Trolecillo',b:25,nv:4,z:'Cueva de Trolls',exp:20,hp:78,def:5,mdef:4,spd:.3,h:26,dmg:14,cd:1.15,con:['trolecillo','trolecillo'],bot:['oro','manzana','rojac'],d:'Chico, orejón y rápido. Se ríe mientras te rodea.'},
+trolecillo:{arroja:'piedra',n:'Trolecillo',b:25,nv:4,z:'Cueva de Trolls',exp:20,hp:78,def:5,mdef:4,spd:.3,h:26,dmg:14,cd:1.15,con:['trolecillo','trolecillo'],bot:['oro','manzana','rojac'],d:'Chico, orejón y rápido. Se ríe mientras te rodea.'},
 hondero:{n:'Trol hondero',b:26,nv:5,z:'Cueva de Trolls',exp:38,hp:125,def:8,mdef:6,spd:.5,h:42,dmg:19,cd:2,r:5,tiro:'piedra',con:['trol'],bot:['oro','verde','pantalont'],d:'Tira piedras desde lejos. Del otro lado de un puente es un problema.'},
 acorazado:{n:'Trol acorazado',b:27,nv:7,z:'Cueva de Trolls, piso 3',exp:75,hp:290,def:22,mdef:6,spd:.55,h:48,dmg:31,cd:1.8,ab:['tajo'],sk:5,furia:1,con:['trol'],bot:['oro','verde','grebas'],d:'Trae puesto el hierro de los que no volvieron. Contra la magia no le sirve.'},
 grumdahl:{...G0,jefe:0,comun:1,hp:980,def:18,dmg:44,nv:9,exp:190,z:'Cueva de Trolls, piso 3',con:['trol'],bot:['oro','rojaf','verdef'],d:'Más viejo y más ancho que el del piso 2. Resulta que el rey era el débil.'},

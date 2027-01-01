@@ -4,7 +4,7 @@ const MINAS=(A=>{
 const E0=(S,cx,cy,rx,ry,c='.')=>{for(let y=Math.ceil(cy-ry);y<=cy+ry;y++)for(let x=Math.ceil(cx-rx);x<=cx+rx;x++)if(((x-cx)/rx)**2+((y-cy)/ry)**2<=1.08)S(c,x,y);};
 const DIA=['232,240,252','130,150,180'],AZ=['150,214,255','40,90,150'],NOM='Minas de Durnhal';
 const mir={col:'una columna de roca. Si se cae, se cae todo',lena:'puntales de repuesto. Nadie los puso a tiempo',yunque:'un yunque. Aquí arreglaban los picos',vagon:'una vagoneta volcada',mineral:'mineral recién sacado. Brilla solo',puntal:'un puntal. Cruje',cabria:'una cabria para bajar gente y subir piedra',brasero:'un brasero de hierro. El carbón sigue encendido'};
-const zona=(id,w,h,OBJ,f,o)=>{const L=A.nivel(id,NOM+', piso '+id[1],w,h,(R,P,S)=>{f(P,S,(...a)=>E0(S,...a),R);for(const[x,y]of OBJ)S('#',x,y);},{dh:4,dl:5.4,pe:.4,vuelve:140,...o,obj:OBJ,ti:NOM+' '+id[1]});
+const zona=(id,w,h,OBJ,f,o)=>{const L=A.nivel(id,NOM+', piso '+id[1],w,h,(R,P,S)=>{f(P,S,(...a)=>E0(S,...a),R);for(const[x,y]of OBJ)S('#',x,y);},{an:1,junta:4,dh:4,dl:5.4,pe:.4,vuelve:140,...o,obj:OBJ,ti:NOM+' '+id[1]});
  L.obj=OBJ;L.ve=1;L.piso=+id[1];L.lugar='en las '+NOM+', piso '+id[1];L.arte={piel:[],totem:[],hueso:[],barril:[],caja:[],cristal:[],liq:()=>'abismo',mina:1,...o.arte};L.mar=o.arte.boca?9:1;L.focos=o.focos||[];
  const F=OBJ.filter(q=>q[2]==='brasero');L.focos.push(...F.map(([x,y])=>[x+.5,y+.2,96]));L.fuego=F.map(([x,y])=>[x+.5,y-.1,16]);
  // recorridos casilla por casilla
@@ -61,7 +61,7 @@ ALC.push(...MINAS);for(const L of MINAS)AGUA[L.id]=[];window.MAPA_T??=(id,w)=>AG
 // criaturas: bloques 17 a 20 de la hoja b3 y fila 8 de bj (atlas11.js)
 const zm='Minas de Durnhal';
 Object.assign(FOES,{
-picador:{n:'Kóbold picador',b:42,nv:11,z:zm,exp:85,hp:320,def:14,mdef:8,spd:.33,h:36,dmg:40,cd:1.25,con:['picador','picador'],bot:['oro','verde'],d:'Chico, terco y con una vela en la cabeza. Donde pica uno pican cinco.'},
+picador:{arroja:'piedra',n:'Kóbold picador',b:42,nv:11,z:zm,exp:85,hp:320,def:14,mdef:8,spd:.33,h:36,dmg:40,cd:1.25,con:['picador','picador'],bot:['oro','verde'],d:'Chico, terco y con una vela en la cabeza. Donde pica uno pican cinco.'},
 dinamitero:{n:'Kóbold dinamitero',b:43,nv:12,z:zm,exp:105,hp:250,def:8,mdef:8,spd:.46,h:38,dmg:34,cd:2.1,r:5,tiro:'piedra',ab:['bomba'],sk:4.6,con:['picador'],bot:['oro','roja'],d:'Avienta la carga y se tapa los oídos. A su pólvora le da igual a quién le toque.'},
 gusanor:{n:'Gusano de roca',b:44,nv:13,z:zm,exp:125,hp:420,def:26,mdef:10,spd:.58,h:36,dmg:50,cd:1.8,ab:['bajo'],sk:4.2,con:['picador'],bot:['oro','azul'],d:'Se entierra y sale debajo de ti. Le creció la veta en el lomo.'},
 golemv:{n:'Gólem de veta',b:45,comun:1,nv:14,z:zm+', piso 2',exp:250,hp:860,def:46,mdef:6,spd:.6,h:56,dmg:62,mag:1,cd:2,ab:['area','roca'],sk:4,con:['picador'],bot:['oro','rojaf','azulf'],d:'La montaña, cansada de que le saquen cosas. La veta de su puño quema: la armadura no la para. La magia tampoco la para él.'},
