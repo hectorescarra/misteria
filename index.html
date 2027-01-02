@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-j="9aade29ff5"><head><meta charset="utf-8">
+<html lang="es" data-j="5a9b9ffbcc"><head><meta charset="utf-8">
 <title>Misteria RPG</title>
 <meta name="description" content="Juego de rol medieval de un jugador. Explora Valdruin, sus alcantarillas y la isla de Verda. Funciona sin internet.">
 <link rel="manifest" href="app.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="ico/icono-32.png"><link rel="apple-touch-icon" href="ico/icono-180.png">
@@ -68,6 +68,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 #hud #xpf{background:#3f8f3a}#hud #xp{height:16px;font-size:10px}#hud #xp span{line-height:12px}#xp[hidden],#mini[hidden],#ctx[hidden]{display:none}
 .mc9{overflow:auto;max-height:56dvh;border:2px solid #000;background:#0c0d10;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.mc9 canvas{display:block;margin:0 auto;max-width:100%;max-height:calc(56dvh - 4px);cursor:zoom-in}.mc9 canvas.gr{max-width:none;max-height:none;cursor:zoom-out}.mn9{display:flex;gap:4px;margin:0 0 8px}.mn9 button{flex:1;min-height:42px;padding:0;font-size:18px}.mn9 button.on{color:var(--gold);border-color:var(--lo) var(--hi) var(--hi) var(--lo);background-color:#4a4228}#dbox p.ms9{text-align:center;margin:0 0 8px}#dbox p.ml9{text-align:center;font-size:13px;margin:8px 0}@media(max-height:480px){.mc9{max-height:44dvh}.mc9 canvas{max-height:calc(44dvh - 4px)}#dbox h1.mh9{font-size:20px;margin:0}#dbox p.ms9{margin:0 0 4px}.mn9{margin:0 0 5px}.mn9 button{min-height:36px}#dbox p.ml9{margin:4px 0;font-size:12px}#dbox p.ml9 span{display:none}}
 .pe9 button{font-size:14px!important;letter-spacing:0}.li9{display:grid;gap:8px;margin:2px 0 10px;text-align:left}.fi9{padding:9px 11px;border-left:5px solid}.fi9 b{display:block;color:var(--gold)}.fi9 small{display:block;margin-top:3px;color:#b9d0e6}.fi9 button{display:block;margin-top:7px;min-height:36px;padding:2px 12px;font-size:13px}.mb9{display:flex;gap:6px;margin-top:6px}.mb9 button{flex:1;min-height:46px;margin:0!important}@media(max-height:480px){.mb9{margin-top:4px}.mb9 button{min-height:40px!important}}
+#dbox .pf9{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:9px 10px;margin:0 0 7px;min-height:64px}#dbox .pf9 canvas{width:44px;height:44px;image-rendering:pixelated}#dbox .pf9 b,#dbox .pf9 small{display:block}#dbox .pf9 small{margin-top:2px;line-height:1.3;color:#c9bfa8}#dbox .pf9 .es9{color:#ffe27a}#dbox .pf9.my9{border-color:#d9b04a;box-shadow:inset 0 0 0 1px #d9b04a}#dbox .pf9.no9{opacity:.55}#dbox .pf9.no9 .es9{color:inherit}
 #mini{position:absolute;right:6px;top:6px;width:100px;height:100px;border:2px solid #000;background:#0a0b0d;image-rendering:pixelated;opacity:.9;pointer-events:none;z-index:1}
 #ctx{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);min-height:46px;padding:4px 18px;font:500 18px "Pixelify Sans",Verdana,sans-serif;color:var(--gold);z-index:2;white-space:nowrap}#fin{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .16s;z-index:2}
 #sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;flex:1;align-content:space-between}#con.demo #log{display:none}#sk .lock span{font-size:12px;top:13px}
@@ -169,6 +170,8 @@ addEventListener('unhandledrejection',e=>dispatchEvent(new ErrorEvent('error',{m
 <script type="text/plain" data-f="valle.js"></script>
 <script type="text/plain" data-f="trabajos.js"></script>
 <script type="text/plain" data-f="encargos.js"></script>
+<script type="text/plain" data-f="foso.js"></script>
+<script type="text/plain" data-f="muros.js"></script>
 <script type="text/plain" data-f="respuestas.js"></script>
 <script type="text/plain" data-f="zonas.js"></script>
 <script type="text/plain" data-f="cueva.js"></script>
