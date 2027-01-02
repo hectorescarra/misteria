@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-j="d69d3dbd42"><head><meta charset="utf-8">
+<html lang="es" data-j="bb2d55b697"><head><meta charset="utf-8">
 <title>Misteria RPG</title>
 <meta name="description" content="Juego de rol medieval de un jugador. Explora Valdruin, sus alcantarillas y la isla de Verda. Funciona sin internet.">
 <link rel="manifest" href="app.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="ico/icono-32.png"><link rel="apple-touch-icon" href="ico/icono-180.png">
@@ -67,6 +67,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 #hud div{position:relative;height:18px;margin-bottom:3px;background:#120d0c;border:2px solid #000;overflow:hidden}#hud i{position:absolute;inset:0;width:100%;background:#b8261c}#hud #mpf{background:#2f5fc4}#hud #spf{background:#b8861a}#hud span{position:relative;display:block;text-align:center;line-height:14px;color:#fff;text-shadow:1px 1px #000}#amm{color:#ffe9b0;text-shadow:1px 1px #000}
 #hud #xpf{background:#3f8f3a}#hud #xp{height:16px;font-size:10px}#hud #xp span{line-height:12px}#xp[hidden],#mini[hidden],#ctx[hidden]{display:none}
 .mc9{overflow:auto;max-height:56dvh;border:2px solid #000;background:#0c0d10;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.mc9 canvas{display:block;margin:0 auto;max-width:100%;max-height:calc(56dvh - 4px);cursor:zoom-in}.mc9 canvas.gr{max-width:none;max-height:none;cursor:zoom-out}.mn9{display:flex;gap:4px;margin:0 0 8px}.mn9 button{flex:1;min-height:42px;padding:0;font-size:18px}.mn9 button.on{color:var(--gold);border-color:var(--lo) var(--hi) var(--hi) var(--lo);background-color:#4a4228}#dbox p.ms9{text-align:center;margin:0 0 8px}#dbox p.ml9{text-align:center;font-size:13px;margin:8px 0}@media(max-height:480px){.mc9{max-height:44dvh}.mc9 canvas{max-height:calc(44dvh - 4px)}#dbox h1.mh9{font-size:20px;margin:0}#dbox p.ms9{margin:0 0 4px}.mn9{margin:0 0 5px}.mn9 button{min-height:36px}#dbox p.ml9{margin:4px 0;font-size:12px}#dbox p.ml9 span{display:none}}
+.pe9 button{font-size:14px!important;letter-spacing:0}.li9{display:grid;gap:8px;margin:2px 0 10px;text-align:left}.fi9{padding:9px 11px;border-left:5px solid}.fi9 b{display:block;color:var(--gold)}.fi9 small{display:block;margin-top:3px;color:#b9d0e6}.fi9 button{display:block;margin-top:7px;min-height:36px;padding:2px 12px;font-size:13px}.mb9{display:flex;gap:6px;margin-top:6px}.mb9 button{flex:1;min-height:46px;margin:0!important}@media(max-height:480px){.mb9{margin-top:4px}.mb9 button{min-height:40px!important}}
 #mini{position:absolute;right:6px;top:6px;width:100px;height:100px;border:2px solid #000;background:#0a0b0d;image-rendering:pixelated;opacity:.9;pointer-events:none;z-index:1}
 #ctx{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);min-height:46px;padding:4px 18px;font:500 18px "Pixelify Sans",Verdana,sans-serif;color:var(--gold);z-index:2;white-space:nowrap}#fin{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .16s;z-index:2}
 #sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;flex:1;align-content:space-between}#con.demo #log{display:none}#sk .lock span{font-size:12px;top:13px}
@@ -136,7 +137,7 @@ html{-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 <div id="app">
  <div id="view"><canvas id="t" aria-label="Vista del pueblo"></canvas>
   <div id="hud" hidden><div><i id="hpf"></i><span id="hpt"></span></div><div><i id="mpf"></i><span id="mpt"></span></div><div><i id="spf"></i><span id="spt"></span></div><div id="xp"><i id="xpf"></i><span id="xpt"></span></div><b id="amm"></b></div>
-  <canvas id="mini" width="58" height="58" hidden aria-label="Mapa del alcantarillado"></canvas><i id="fin"></i><button id="ctx" class="bev" hidden></button><button id="mbtn" class="bev" aria-label="Menú" hidden><i></i></button>
+  <canvas id="mini" width="116" height="116" hidden aria-label="Mapa"></canvas><i id="fin"></i><button id="ctx" class="bev" hidden></button><button id="mbtn" class="bev" aria-label="Menú" hidden><i></i></button>
   <div id="win" class="bev" role="dialog" aria-label="Inventario" hidden><div id="hd"><b></b><span></span><button id="bre" class="bev">Barra</button><button id="wx" class="bev" aria-label="Cerrar">X</button></div><p id="wn" class="ins l" hidden></p>
    <div id="ctn" hidden></div><div id="own"><div><div id="eq" class="grid"></div><p id="st"></p><p id="nv"></p></div><div id="bag" class="grid"></div></div>
    <div id="trade" hidden><div id="tabs"></div><div id="list" class="ins"></div></div><div id="det" class="ins"></div></div></div>
@@ -165,6 +166,7 @@ addEventListener('unhandledrejection',e=>dispatchEvent(new ErrorEvent('error',{m
 <script type="text/plain" data-f="combat.js"></script>
 <script type="text/plain" data-f="mundo.js"></script>
 <script type="text/plain" data-f="voces.js"></script>
+<script type="text/plain" data-f="valle.js"></script>
 <script type="text/plain" data-f="trabajos.js"></script>
 <script type="text/plain" data-f="respuestas.js"></script>
 <script type="text/plain" data-f="zonas.js"></script>
